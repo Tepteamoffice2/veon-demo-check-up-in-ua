@@ -21,7 +21,7 @@ import { cities, futureNote } from "../data/site";
     </nav>
     <div class="site-footer__legal">
       <a class="logo logo--footer" href="#top" aria-label="check-up.in.ua — на початок сторінки">
-        <img src="/brand/logo-checkup-site-dark.svg" alt="check-up.in.ua" width="1039" height="189" />
+        <img src={`${import.meta.env.BASE_URL.replace(/\/?$/, "/")}brand/logo-checkup-site-dark.svg`} alt="check-up.in.ua" width="1039" height="189" />
       </a>
       <p>ФОП Растрепін Ігор Анатолійович</p>
       <p>Інформаційний матеріал — не замінює консультацію лікаря.</p>
