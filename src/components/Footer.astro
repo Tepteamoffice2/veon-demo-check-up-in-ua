@@ -1,0 +1,30 @@
+---
+import FutureLink from "./FutureLink.astro";
+import { cities, futureNote } from "../data/site";
+---
+<footer class="site-footer" data-rec="UX-R004">
+  <div class="container site-footer__inner">
+    <nav class="site-footer__cities" aria-label="Чекап у містах">
+      <p class="site-footer__label">Чекап у містах</p>
+      <ul>
+        {cities.map((c) => <li><FutureLink note={futureNote} class="future future--dark">{c.name}</FutureLink></li>)}
+        <li><a href="#turkey">Стамбул</a></li>
+      </ul>
+    </nav>
+    <nav class="site-footer__service" aria-label="Про сервіс">
+      <p class="site-footer__label">Сервіс</p>
+      <ul>
+        <li><FutureLink note={futureNote} class="future future--dark">Про сервіс</FutureLink></li>
+        <li><FutureLink note={futureNote} class="future future--dark">Партнерам</FutureLink></li>
+        <li><FutureLink note={futureNote} class="future future--dark">Політика конфіденційності</FutureLink></li>
+      </ul>
+    </nav>
+    <div class="site-footer__legal">
+      <a class="logo logo--footer" href="#top" aria-label="check-up.in.ua — на початок сторінки">
+        <img src="/brand/logo-checkup-site-dark.svg" alt="check-up.in.ua" width="1039" height="189" />
+      </a>
+      <p>ФОП Растрепін Ігор Анатолійович</p>
+      <p>Інформаційний матеріал — не замінює консультацію лікаря.</p>
+    </div>
+  </div>
+</footer>

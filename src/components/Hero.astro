@@ -1,0 +1,23 @@
+---
+import Icon from "./Icon.astro";
+import Section from "./Section.astro";
+import { contacts } from "../data/site";
+---
+<Section id="hero" class="hero" rec="UX-R002,G-R002,M-R003">
+  <div class="container hero__inner">
+    <h1 class="hero__title" data-rec="SEO-R001">Підберемо чекап для вашого віку та запишемо в клініку без націнки</h1>
+    <p class="hero__lede">
+      Для вас — <strong class="hero__zero">0&nbsp;грн</strong>: клініка платить сервісу, а ви платите за її прайсом, без націнки.
+    </p>
+    <div class="hero__actions">
+      <a class="btn btn--primary" href={contacts.telegram.href} target="_blank" rel="noopener">
+        <Icon name="telegram" /> <span>Написати в Telegram</span>
+      </a>
+      <div class="hero__routes">
+        <a class="route" href="#plan"><span>Підібрати чекап</span> <Icon name="down" size={18} /></a>
+        <a class="route" href="#doctors"><span>Знайти лікаря</span> <Icon name="down" size={18} /></a>
+      </div>
+    </div>
+    <p class="hero__note">Інформаційний матеріал — не замінює консультацію лікаря.</p>
+  </div>
+</Section>

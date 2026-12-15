@@ -1,0 +1,42 @@
+---
+import Section from "./Section.astro";
+import FutureLink from "./FutureLink.astro";
+import Icon from "./Icon.astro";
+import { specialties, surgery, futureNote } from "../data/site";
+const named = specialties.filter((s) => s.who);
+const others = specialties.filter((s) => !s.who);
+---
+<Section id="doctors" class="doctors">
+  <div class="container doctors__inner">
+    <div class="doctors__head">
+      <h2 class="doctors__title">Лікар, якого вам порадили</h2>
+      <p class="doctors__text">Запис до 9 лікарів, яких сервіс рекомендує. Напишіть прізвище або напрям — підкажемо, де і коли лікар приймає.</p>
+      <a class="btn btn--primary" href="#contacts" data-open-channels>
+        <Icon name="telegram" /> <span>Записатися до лікаря</span>
+      </a>
+    </div>
+    <div class="doctors__body">
+      <ul class="index">
+        {named.map((s) => (
+          <li class="index__row">
+            <h3 class="index__name">{s.name}</h3>
+            <p class="index__meta">{s.who}, імунолог. Прийом: {s.where}</p>
+            <FutureLink note={futureNote} class="future future--light index__link">Сторінка лікаря</FutureLink>
+          </li>
+        ))}
+      </ul>
+      <div class="directions">
+        <h3 class="directions__title">Лікарі напряму</h3>
+        <ul class="directions__list">
+          {others.map((s) => <li><FutureLink note={futureNote} class="future future--light">{s.name}</FutureLink></li>)}
+        </ul>
+      </div>
+      <div class="surgery">
+        <h3 class="surgery__title">Хірургічні консультації</h3>
+        <ul class="surgery__list">
+          {surgery.map((s) => <li><FutureLink note={futureNote} class="future future--light">{s}</FutureLink></li>)}
+        </ul>
+      </div>
+    </div>
+  </div>
+</Section>

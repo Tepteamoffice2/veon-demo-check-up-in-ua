@@ -1,0 +1,47 @@
+---
+import Icon from "./Icon.astro";
+import { contacts } from "../data/site";
+const nav = [
+  { href: "#plan", label: "Чекап" },
+  { href: "#cities", label: "Міста" },
+  { href: "#turkey", label: "Туреччина" },
+  { href: "#doctors", label: "Лікарі" },
+  { href: "#faq", label: "Питання" },
+  { href: "#contacts", label: "Контакти" },
+];
+const phone = contacts.phones[0];
+---
+<header class="site-header" data-header data-rec="UX-R001,UX-R004,G-R001,M-R003,S-R007">
+  <div class="container site-header__row">
+    <a class="logo" href="#top" aria-label="check-up.in.ua — на початок сторінки">
+      <img src="/brand/logo-checkup-site-light.svg" alt="check-up.in.ua" width="1039" height="189" />
+    </a>
+    <nav class="nav-desktop" aria-label="Головне меню">
+      <ul>
+        {nav.map((n) => <li><a class="nav-link" href={n.href}>{n.label}</a></li>)}
+      </ul>
+    </nav>
+    <div class="site-header__actions">
+      <a class="header-phone" href={phone.href}>
+        <Icon name="phone" />
+        <span>{phone.label}</span>
+      </a>
+      <a class="btn btn--primary btn--compact" href="#contacts" data-open-channels>
+        <Icon name="telegram" />
+        <span class="btn__word">Написати</span>
+      </a>
+      <details class="burger" data-burger>
+        <summary class="burger__toggle" aria-label="Меню">
+          <Icon name="menu" size={24} class="burger__open" />
+          <Icon name="close" size={24} class="burger__close" />
+        </summary>
+        <nav class="burger__panel" aria-label="Меню розділів">
+          <ul>
+            {nav.map((n) => <li><a href={n.href}>{n.label}</a></li>)}
+          </ul>
+          <a class="burger__phone" href={phone.href}><Icon name="phone" /> <span>{phone.label}</span></a>
+        </nav>
+      </details>
+    </div>
+  </div>
+</header>

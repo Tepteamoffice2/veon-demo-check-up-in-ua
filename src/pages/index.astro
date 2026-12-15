@@ -1,0 +1,121 @@
+---
+import Base from "../layouts/Base.astro";
+import Header from "../components/Header.astro";
+import ChannelDialog from "../components/ChannelDialog.astro";
+import Hero from "../components/Hero.astro";
+import Plan from "../components/Plan.astro";
+import Cities from "../components/Cities.astro";
+import How from "../components/How.astro";
+import Trust from "../components/Trust.astro";
+import Turkey from "../components/Turkey.astro";
+import Doctors from "../components/Doctors.astro";
+import Faq from "../components/Faq.astro";
+import Contacts from "../components/Contacts.astro";
+import Footer from "../components/Footer.astro";
+import BottomBar from "../components/BottomBar.astro";
+import { contacts, socials, cities } from "../data/site";
+import { faq } from "../data/faq";
+
+const title = "Чекап організму: ціни та запис у клініки | check-up.in.ua";
+const description = "Підберемо чекап за статтю й віком за рекомендаціями USPSTF і запишемо в клініку вашого міста або Стамбула. Для вас безкоштовно, ціни без націнки.";
+const canonical = "https://check-up.in.ua/ukr";
+
+const ld = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": ["Organization", "MedicalBusiness"],
+      "@id": "https://check-up.in.ua/#organization",
+      name: "check-up.in.ua",
+      legalName: "ФОП Растрепін Ігор Анатолійович",
+      url: canonical,
+      logo: "https://check-up.in.ua/brand/logo-checkup.svg",
+      foundingDate: "2019",
+      founder: { "@type": "Person", name: "Ігор Растрепін" },
+      email: contacts.email.label,
+      telephone: "+380732778676",
+      areaServed: [...cities.map((c) => ({ "@type": "City", name: c.name })), { "@type": "City", name: "Стамбул" }],
+      sameAs: [socials.facebook, socials.instagram, socials.telegram, socials.maps],
+      contactPoint: [
+        { "@type": "ContactPoint", telephone: "+380732778676", contactType: "customer service", availableLanguage: "uk" },
+        { "@type": "ContactPoint", telephone: "+380992476478", contactType: "customer service", availableLanguage: "uk" },
+        { "@type": "ContactPoint", email: contacts.partners.label, contactType: "partnerships" },
+      ],
+    },
+    { "@type": "WebSite", "@id": "https://check-up.in.ua/#website", url: canonical, name: "check-up.in.ua", inLanguage: "uk", publisher: { "@id": "https://check-up.in.ua/#organization" } },
+    {
+      "@type": "FAQPage",
+      mainEntity: faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+    },
+  ],
+};
+---
+<Base lang="uk" title={title} description={description} canonical={canonical}>
+  <script slot="head" type="application/ld+json" is:inline data-rec="SEO-R003" set:html={JSON.stringify(ld)} />
+  <Header slot="header" />
+  <Hero />
+  <Plan />
+  <Cities />
+  <How />
+  <Trust />
+  <Turkey />
+  <Doctors />
+  <Faq />
+  <Contacts />
+  <Footer slot="footer" />
+  <BottomBar slot="footer" />
+  <ChannelDialog slot="footer" />
+</Base>
+
+<script>
+  // Channel window: «Написати» links open the dialog; without scripts they lead to #contacts.
+  const dlg = document.getElementById("channels") as HTMLDialogElement | null;
+  document.querySelectorAll<HTMLAnchorElement>("[data-open-channels]").forEach((a) =>
+    a.addEventListener("click", (e) => {
+      if (!dlg || typeof dlg.showModal !== "function") return;
+      e.preventDefault();
+      dlg.showModal();
+    }),
+  );
+  dlg?.querySelector("[data-close-channels]")?.addEventListener("click", () => dlg.close());
+  dlg?.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); });
+
+  // Burger: close after picking an anchor, on Escape and on a wide screen.
+  const burger = document.querySelector<HTMLDetailsElement>("[data-burger]");
+  burger?.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => { burger.open = false; }));
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && burger?.open) { burger.open = false; burger.querySelector("summary")?.focus(); }
+  });
+
+  // Header hairline after scroll; bottom bar after the first screen, hidden over the contacts.
+  const header = document.querySelector<HTMLElement>("[data-header]");
+  const bar = document.querySelector<HTMLElement>("[data-bottom-bar]");
+  const hero = document.getElementById("hero");
+  const endEls = [document.getElementById("contacts"), document.querySelector(".site-footer")].filter(Boolean) as Element[];
+  const ending = new Set<Element>();
+  let pastHero = false;
+  let atContacts = false;
+  const sync = () => {
+    header?.classList.toggle("is-scrolled", window.scrollY > 8);
+    bar?.classList.toggle("is-shown", pastHero && !atContacts);
+  };
+  if ("IntersectionObserver" in window) {
+    if (hero) new IntersectionObserver(([e]) => { pastHero = !e.isIntersecting; sync(); }, { rootMargin: "-40% 0px 0px 0px" }).observe(hero);
+    const endIo = new IntersectionObserver((entries) => {
+      entries.forEach((e) => (e.isIntersecting ? ending.add(e.target) : ending.delete(e.target)));
+      atContacts = ending.size > 0;
+      sync();
+    });
+    endEls.forEach((el) => endIo.observe(el));
+  }
+  window.addEventListener("scroll", sync, { passive: true });
+  sync();
+
+  // Links to a FAQ answer open it.
+  const openFromHash = (hash: string) => {
+    const el = hash ? document.getElementById(hash.slice(1)) : null;
+    if (el instanceof HTMLDetailsElement) el.open = true;
+  };
+  document.querySelectorAll<HTMLAnchorElement>('a[href^="#faq-"]').forEach((a) => a.addEventListener("click", () => openFromHash(a.hash)));
+  openFromHash(location.hash);
+</script>

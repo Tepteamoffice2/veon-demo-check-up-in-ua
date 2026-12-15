@@ -1,0 +1,41 @@
+---
+import Section from "./Section.astro";
+import FutureLink from "./FutureLink.astro";
+import Icon from "./Icon.astro";
+import { socials, futureNote } from "../data/site";
+---
+<Section id="trust" class="trust" rec="UX-R005">
+  <div class="container trust__inner">
+    <div class="trust__lead">
+      <h2 class="trust__title">Чому нам довіряють</h2>
+      <p class="trust__statement">Сервіс з&nbsp;2019 року веде засновник Ігор Растрепін. Він не&nbsp;лікар — і&nbsp;прямо про це пише.</p>
+      <p class="trust__aside">До 2019 року працював у digital і робив проєкти для медичних і фармацевтичних платформ.</p>
+      <FutureLink note={futureNote} class="future future--light">Детальніше про сервіс</FutureLink>
+    </div>
+    <dl class="facts">
+      <div class="facts__row">
+        <dt>Що перевіряти</dt>
+        <dd>Програми за статтю й віком складені за рекомендаціями USPSTF — Робочої групи профілактичних служб США.</dd>
+      </div>
+      <div class="facts__row">
+        <dt>Медична перевірка</dt>
+        <dd>Тексти сторінок перевіряє лікар. Сторінку Харкова перевірила Анна Балан, акушер-гінеколог, 01.11.2026.</dd>
+      </div>
+      <div class="facts__row">
+        <dt>Клініки</dt>
+        <dd>Партнери — ліцензовані клініки. Наприклад, ОН Клінік у Харкові: 3 філії, ліцензія МОЗ №2915 від 15.12.2020.</dd>
+      </div>
+      <div class="facts__row">
+        <dt>Приватність</dt>
+        <dd>Сервіс не отримує і не зберігає результати аналізів — лише заявку. Її бачать тільки сервіс і обрана клініка.</dd>
+      </div>
+      <div class="facts__row">
+        <dt>Відгуки</dt>
+        <dd>
+          Рейтинг Google — 5,0 (89 відгуків).
+          <a class="text-link text-link--icon" href={socials.maps} target="_blank" rel="noopener"><span>Переглянути відгуки в Google Maps</span> <Icon name="outside" size={16} /></a>
+        </dd>
+      </div>
+    </dl>
+  </div>
+</Section>

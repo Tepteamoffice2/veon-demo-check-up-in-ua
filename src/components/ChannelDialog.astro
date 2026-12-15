@@ -1,0 +1,33 @@
+---
+import Icon from "./Icon.astro";
+import { contacts } from "../data/site";
+---
+<dialog class="channels" id="channels" aria-labelledby="channels-title" data-rec="UX-R001">
+  <div class="channels__head">
+    <p class="channels__title" id="channels-title">Як вам зручніше написати?</p>
+    <button class="icon-btn" type="button" data-close-channels aria-label="Закрити">
+      <Icon name="close" size={24} />
+    </button>
+  </div>
+  <ul class="channels__list">
+    <li>
+      <a class="btn btn--primary btn--block" href={contacts.telegram.href} target="_blank" rel="noopener">
+        <Icon name="telegram" /> <span>Написати в Telegram</span>
+      </a>
+      <span class="channels__hint">{contacts.telegram.handle}</span>
+    </li>
+    <li>
+      <a class="btn btn--secondary btn--block" href={contacts.viber.href}>
+        <Icon name="viber" /> <span>Viber</span>
+      </a>
+      <span class="channels__hint">Якщо Viber не відкрився на комп’ютері — номер <span class="nowrap">{contacts.viber.label}</span></span>
+    </li>
+    {contacts.phones.map((p) => (
+      <li>
+        <a class="btn btn--secondary btn--block" href={p.href}>
+          <Icon name="phone" /> <span>{p.label}</span>
+        </a>
+      </li>
+    ))}
+  </ul>
+</dialog>

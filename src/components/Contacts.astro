@@ -1,0 +1,54 @@
+---
+import Section from "./Section.astro";
+import FutureLink from "./FutureLink.astro";
+import Icon from "./Icon.astro";
+import { contacts, socials, futureNote } from "../data/site";
+---
+<Section id="contacts" class="contacts" rec="UX-R001">
+  <div class="container contacts__inner">
+    <div class="contacts__head">
+      <h2 class="contacts__title">Контакти</h2>
+      <p class="contacts__text">Напишіть, кому і де потрібен чекап, або ім’я лікаря — далі все в переписці.</p>
+    </div>
+    <div class="contacts__main">
+      <a class="contacts__tg" href={contacts.telegram.href} target="_blank" rel="noopener">
+        <Icon name="telegram" size={40} class="contacts__tg-icon" />
+        <span>{contacts.telegram.handle}</span>
+      </a>
+      <ul class="channel-list">
+        <li>
+          <span class="channel-list__label">Viber</span>
+          <a href={contacts.viber.href}>{contacts.viber.label}</a>
+        </li>
+        <li>
+          <span class="channel-list__label">Телефони</span>
+          <span class="channel-list__pair">
+            {contacts.phones.map((p) => <a href={p.href}>{p.label}</a>)}
+          </span>
+        </li>
+        <li>
+          <span class="channel-list__label">Telegram-бот</span>
+          <a href={contacts.bot.href} target="_blank" rel="noopener">{contacts.bot.handle}</a>
+        </li>
+        <li>
+          <span class="channel-list__label">Пошта</span>
+          <a href={contacts.email.href}>{contacts.email.label}</a>
+        </li>
+        <li>
+          <span class="channel-list__label">Клінікам і лікарям</span>
+          <span class="channel-list__pair">
+            <a href={contacts.partners.href}>{contacts.partners.label}</a>
+            <FutureLink note={futureNote} class="future future--dark">Партнерам</FutureLink>
+          </span>
+        </li>
+        <li>
+          <span class="channel-list__label">Соцмережі</span>
+          <span class="channel-list__pair">
+            <a href={socials.facebook} target="_blank" rel="noopener">Facebook</a>
+            <a href={socials.instagram} target="_blank" rel="noopener">Instagram</a>
+          </span>
+        </li>
+      </ul>
+    </div>
+  </div>
+</Section>

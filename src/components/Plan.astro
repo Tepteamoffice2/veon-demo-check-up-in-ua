@@ -1,0 +1,209 @@
+---
+import Icon from "./Icon.astro";
+import Section from "./Section.astro";
+import FutureLink from "./FutureLink.astro";
+import { cities, istanbul, contacts, futureNote } from "../data/site";
+const sexes = [
+  { value: "жінка", label: "жінка" },
+  { value: "чоловік", label: "чоловік" },
+];
+const ages = ["до 30", "30–40", "40–50", "50+"];
+const all = [...cities, istanbul];
+---
+<Section id="plan" class="plan" rec="UX-R003">
+  <div class="container plan__inner" data-plan>
+    <div class="plan__head">
+      <h2 class="plan__title">Ваш чекап</h2>
+      <p class="plan__intro">Договоріть речення — і воно стане вашим запитом. Нічого не надсилається, поки ви самі не напишете нам.</p>
+    </div>
+
+    <div class="sentence" role="group" aria-label="Речення-запит: стать, вік, місто">
+      <span class="sentence__part">
+        <span class="sentence__word">Я&nbsp;—</span>
+        <span class="choices choices--2" role="radiogroup" aria-label="Стать">
+          {sexes.map((s) => (
+            <label class="chip"><input type="radio" name="sex" value={s.value} /><span class="chip__face">{s.label}</span></label>
+          ))}
+        </span><span class="sentence__punct">,</span>
+      </span>
+      <span class="sentence__part">
+        <span class="sentence__word">мені</span>
+        <span class="choices choices--4" role="radiogroup" aria-label="Вік">
+          {ages.map((a) => (
+            <label class="chip"><input type="radio" name="age" value={a} /><span class="chip__face">{a}</span></label>
+          ))}
+        </span><span class="sentence__punct">,</span>
+      </span>
+      <span class="sentence__part">
+        <span class="sentence__word" data-city-prep>живу в</span>
+        <button class="chip chip--city" type="button" aria-expanded="false" aria-controls="city-panel" data-city-toggle>
+          <span class="chip__face"><span data-city-label>місті…</span> <Icon name="chevron" size={22} class="chip__chev" /></span>
+        </button><span class="sentence__punct">.</span>
+      </span>
+    </div>
+
+    <div class="city-sheet" data-city-sheet>
+      <div class="city-sheet__scrim" data-city-close></div>
+      <div class="city-panel" id="city-panel" role="radiogroup" aria-label="Місто" tabindex="-1">
+        <div class="city-panel__head">
+          <p class="city-panel__title">Оберіть місто</p>
+          <button class="icon-btn" type="button" data-city-close aria-label="Закрити вибір міста"><Icon name="close" size={24} /></button>
+        </div>
+        <div class="city-panel__grid">
+          {all.map((c) => (
+            <label class:list={["city-opt", { "city-opt--abroad": c === istanbul }]}>
+              <input type="radio" name="city" value={c.name} data-loc={c.loc} />
+              <span>{c.name}</span>
+            </label>
+          ))}
+        </div>
+      </div>
+    </div>
+
+    <div class="summary" data-summary>
+      <div class="summary__body" data-summary-body>
+        <p class="summary__label">Ваш запит</p>
+        <p class="summary__line is-empty" data-summary-line>Оберіть стать, вік і місто</p>
+        <p class="summary__text" data-summary-text>Добрий день! Хочу підібрати чекап.</p>
+      </div>
+      <div class="summary__actions">
+        <a class="btn btn--primary" href={contacts.telegram.href} target="_blank" rel="noopener" data-copy-on-click>
+          <Icon name="telegram" /> <span>Написати в Telegram</span>
+        </a>
+        <a class="btn btn--secondary" href={contacts.viber.href} data-copy-on-click>
+          <Icon name="viber" /> <span>Viber</span>
+        </a>
+        <a class="btn btn--secondary" href={contacts.phones[0].href}>
+          <Icon name="phone" /> <span>Подзвонити</span>
+        </a>
+        <button class="btn btn--ghost" type="button" data-copy>
+          <span class="copy-icon" aria-hidden="true"><Icon name="copy" class="copy-icon__a" /><Icon name="check" class="copy-icon__b" /></span>
+          <span data-copy-label>Скопіювати запит</span>
+        </button>
+      </div>
+      <p class="summary__status" role="status" aria-live="polite" data-copy-status></p>
+      <p class="summary__hint">Telegram і Viber не вставляють текст самі: запит копіюється, коли ви натискаєте кнопку месенджера, — вставте його в чат.</p>
+      <p class="summary__screening" data-screening hidden>
+        Вам 40 або більше? Діє безоплатний державний «Скринінг здоров’я 40+». <a class="text-link" href="#faq-screening">Чим він відрізняється від чекапу</a>
+      </p>
+      <div class="summary__foot">
+        <FutureLink note={futureNote} class="future future--light"><span data-city-page>Сторінка чекапу у вашому місті</span></FutureLink>
+        <p class="summary__basis">План — за рекомендаціями USPSTF; остаточно обстеження визначає лікар.</p>
+      </div>
+    </div>
+  </div>
+</Section>
+
+<script>
+  const AGE: Record<string, string> = { "до 30": "до 30 років", "30–40": "30–40 років", "40–50": "40–50 років", "50+": "понад 50 років" };
+  const root = document.querySelector<HTMLElement>("[data-plan]");
+  if (root) {
+    const q = <T extends Element>(s: string) => root.querySelector<T>(s);
+    const toggle = q<HTMLButtonElement>("[data-city-toggle]")!;
+    const sheet = q<HTMLElement>("[data-city-sheet]")!;
+    const panel = q<HTMLElement>("#city-panel")!;
+    const cityLabel = q<HTMLElement>("[data-city-label]")!;
+    const prep = q<HTMLElement>("[data-city-prep]")!;
+    const body = q<HTMLElement>("[data-summary-body]")!;
+    const line = q<HTMLElement>("[data-summary-line]")!;
+    const text = q<HTMLElement>("[data-summary-text]")!;
+    const screening = q<HTMLElement>("[data-screening]")!;
+    const cityPage = q<HTMLElement>("[data-city-page]")!;
+    const status = q<HTMLElement>("[data-copy-status]")!;
+    const copyBtn = q<HTMLButtonElement>("[data-copy]")!;
+    const copyLabel = q<HTMLElement>("[data-copy-label]")!;
+    const ISTANBUL = "Стамбул";
+
+    sheet.hidden = true;
+    const val = (name: string) => root.querySelector<HTMLInputElement>(`input[name="${name}"]:checked`);
+
+    const openSheet = () => {
+      sheet.hidden = false;
+      toggle.setAttribute("aria-expanded", "true");
+      document.documentElement.classList.add("sheet-open");
+      (val("city") ?? panel.querySelector<HTMLInputElement>("input"))?.focus({ preventScroll: true });
+    };
+    const closeSheet = (focus = true) => {
+      sheet.hidden = true;
+      toggle.setAttribute("aria-expanded", "false");
+      document.documentElement.classList.remove("sheet-open");
+      if (focus) toggle.focus({ preventScroll: true });
+    };
+    toggle.addEventListener("click", () => (sheet.hidden ? openSheet() : closeSheet()));
+    root.querySelectorAll("[data-city-close]").forEach((el) => el.addEventListener("click", () => closeSheet()));
+    sheet.addEventListener("keydown", (e) => { if (e.key === "Escape") { e.preventDefault(); closeSheet(); } });
+    // A mouse/touch pick closes the list; arrow keys only move the choice.
+    panel.addEventListener("click", (e) => {
+      const input = (e.target as HTMLElement).closest("label")?.querySelector("input");
+      if (input && e.detail > 0) window.setTimeout(() => closeSheet(), 160);
+    });
+    panel.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); closeSheet(); } });
+
+    const compose = () => {
+      const sex = val("sex")?.value;
+      const age = val("age")?.value;
+      const cityInput = val("city");
+      const city = cityInput?.value;
+      const loc = cityInput?.dataset.loc ?? "";
+      const abroad = city === ISTANBUL;
+      const inPrep = /^[ВвФф]/.test(loc) ? "у" : "в";
+
+      cityLabel.textContent = city ? loc : "місті…";
+      prep.textContent = abroad ? "чекап у" : city ? `живу ${inPrep}` : "живу в";
+
+      const parts: string[] = [];
+      if (sex) parts.push(`Я — ${sex}`);
+      if (age) parts.push(`${sex ? "мені" : "Мені"} ${AGE[age]}`);
+      let sentence = parts.join(", ");
+      if (city && !abroad) sentence += `${sentence ? ", ж" : "Ж"}иву ${inPrep} ${loc}`;
+      let msg = "Добрий день! Хочу підібрати чекап.";
+      if (sentence) msg += ` ${sentence}.`;
+      if (abroad) msg += " Цікавить чекап у Стамбулі.";
+
+      const bits = [sex ? sex[0].toUpperCase() + sex.slice(1) : null, age ?? null, city ?? null].filter(Boolean);
+      const missing = 3 - bits.length;
+      line.classList.toggle("is-empty", !bits.length);
+      line.textContent = bits.length ? bits.join(", ") + (missing ? " …" : "") : "Оберіть стать, вік і місто";
+      text.textContent = msg;
+      screening.hidden = !(age === "40–50" || age === "50+");
+      cityPage.textContent = city ? (abroad ? "Чекап у Стамбулі: детально" : `Сторінка чекапу ${inPrep} ${loc}`) : "Сторінка чекапу у вашому місті";
+      body.classList.remove("is-updated");
+      void body.offsetWidth;
+      body.classList.add("is-updated");
+    };
+    root.addEventListener("change", (e) => {
+      if ((e.target as HTMLElement).matches("input[type=radio]")) compose();
+    });
+
+    const copy = async (quiet = false) => {
+      const value = text.textContent ?? "";
+      let ok = false;
+      try {
+        await navigator.clipboard.writeText(value);
+        ok = true;
+      } catch {
+        const ta = document.createElement("textarea");
+        ta.value = value;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try { ok = document.execCommand("copy"); } catch { ok = false; }
+        ta.remove();
+      }
+      if (ok) {
+        status.textContent = quiet ? "Запит скопійовано — вставте його в чат." : "Скопійовано";
+        if (!quiet) {
+          copyBtn.classList.add("is-done");
+          copyLabel.textContent = "Скопійовано";
+          window.setTimeout(() => { copyBtn.classList.remove("is-done"); copyLabel.textContent = "Скопіювати запит"; }, 2400);
+        }
+      } else if (!quiet) {
+        status.textContent = "Не вдалося скопіювати — виділіть текст запиту вручну.";
+      }
+    };
+    copyBtn.addEventListener("click", () => copy(false));
+    root.querySelectorAll("[data-copy-on-click]").forEach((a) => a.addEventListener("click", () => { void copy(true); }));
+  }
+</script>

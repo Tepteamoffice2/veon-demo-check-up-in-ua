@@ -1,0 +1,12 @@
+---
+import Icon from "./Icon.astro";
+import { contacts } from "../data/site";
+---
+<div class="bottom-bar" data-bottom-bar data-rec="UX-R001">
+  <a class="btn btn--primary bottom-bar__main" href={contacts.telegram.href} target="_blank" rel="noopener">
+    <Icon name="telegram" /> <span>Написати в Telegram</span>
+  </a>
+  <a class="icon-btn icon-btn--framed" href={contacts.phones[0].href} aria-label={`Подзвонити ${contacts.phones[0].label}`}>
+    <Icon name="phone" size={22} />
+  </a>
+</div>

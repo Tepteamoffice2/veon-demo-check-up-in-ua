@@ -1,0 +1,24 @@
+---
+import Section from "./Section.astro";
+import FutureLink from "./FutureLink.astro";
+import Icon from "./Icon.astro";
+import { cities, futureNote } from "../data/site";
+---
+<Section id="cities" class="cities" rec="UX-R004">
+  <div class="container">
+    <h2 class="cities__title">Чекап є у містах</h2>
+    <ul class="cities__list" data-reveal>
+      {cities.map((c, i) => (
+        <li class="cities__item" style={`--i:${i}`}>
+          <FutureLink note={futureNote} class="city-link">
+            {c.name}{c.price && <sup class="cities__price">{c.price}</sup>}
+          </FutureLink>
+        </li>
+      ))}
+    </ul>
+    <p class="cities__abroad">
+      <a class="route route--large" href="#turkey"><span>і в Стамбулі</span> <Icon name="right" size={28} /></a>
+    </p>
+    <p class="cities__note">Ціни в Харкові перевіряються 1-го числа кожного місяця. Ціни в інших містах уточнюйте в повідомленні.</p>
+  </div>
+</Section>

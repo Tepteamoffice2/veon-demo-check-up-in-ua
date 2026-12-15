@@ -1,0 +1,24 @@
+---
+import Section from "./Section.astro";
+import Icon from "./Icon.astro";
+import { faq } from "../data/faq";
+---
+<Section id="faq" class="faq">
+  <div class="container faq__inner">
+    <div class="faq__head">
+      <h2 class="faq__title">Часті питання</h2>
+      <p class="faq__text">Не знайшли відповіді — напишіть нам, відповімо в месенджері.</p>
+    </div>
+    <div class="faq__list">
+      {faq.map((f) => (
+        <details class="qa" id={f.id}>
+          <summary class="qa__q">
+            <h3 class="qa__title">{f.q}</h3>
+            <Icon name="chevron" size={24} class="qa__icon" />
+          </summary>
+          <div class="qa__a"><p>{f.a}</p></div>
+        </details>
+      ))}
+    </div>
+  </div>
+</Section>

@@ -1,0 +1,71 @@
+/* Hallmark · shape: Letter (one sentence the page helps finish) · genre: editorial · theme: custom · job: book · idea: "Чекап починається з одного речення про вас — «Я — жінка, мені 30–40, живу в Києві»; сайт допомагає його договорити, і воно стає вашим запитом у Telegram" · vibe: "спокійна медична довідка, людський голос, без націнки"
+ * paper: #FFFFFF · accent: #04D3D9 (field) / #005485 (action) · display: Ysabeau Office · body: Source Serif 4 · hero: white sheet, large left-aligned headline, one line «Для вас — 0 грн», one Telegram button and two text routes; the teal sheet of #plan peeks at the fold with «Я —» · nav: sticky white bar, logo left, six anchors, phone and «Написати» right; phone — logo, «Написати», burger, bottom channel bar · footer: dark ink band, @CheckUpinua large, channels, all 15 cities and Istanbul, legal line · imagery: none (typography and the client's logo; no client photos collected) · signature: a full-width teal sheet where the visitor composes «Я — …, мені …, живу в …» and copies it as a Telegram request
+ * axes: light/humanist-sans/chromatic-teal · posture: committed · surface: absolute · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S5 R4 V4 · weakest: imagery, no client photos exist — the page is carried by type, the brand teal field and real prices instead of stock */
+/* Hallmark · waive 7b · --color-bg/--color-on-primary/--color-on-dark #FFFFFF · concept.md §5 fixes white paper for medical clarity (approved palette, priority 2 over Hallmark) */
+/* Hallmark · waive 39b · button.chip is a word inside the display-size request sentence · the signature sentence is set at 68px, each option is that word, not a marketing button */
+/* Hallmark · waive 44c · the hero stops at 689px so the teal request sheet shows «Я —» on the first screen · concept.md §5 «Первый экран» asks for this peek */
+/* Hallmark · waive 23 · .contacts__tg teal on ink, 8:1 · concept.md §5 «Контакти»: @CheckUpinua large in teal is the closing action */
+/* Hallmark · dismissed 59 · nine content sections plus the footer · the order hero, plan, cities, how, trust, turkey, doctors, faq, contacts is fixed by concept.md veon-concept */
+/* Hallmark · waive 42 · nav and footer named in the stamp · the booking job needs channels in the header (concept §5 «Навигация») */
+/* Client design tokens from design/concept.md (veon-concept: colors, fonts). */
+:root {
+  /* colour roles */
+  --color-bg: #FFFFFF;
+  --color-surface: #FCFAF6;
+  --color-text: #0E2A3B;
+  --color-muted: #4A6272;
+  --color-primary: #005485;
+  --color-on-primary: #FFFFFF;
+  --color-accent: #04D3D9;
+  --color-accent-ink: #0E2A3B;
+  --color-line: #A2B6C2;
+  --color-border: #6F8A99;
+  --color-dark: #0E2A3B;
+  --color-on-dark: #FFFFFF;
+  --color-on-dark-muted: #A2B6C2;
+  --color-focus: #005485;
+  --color-scrim: rgb(14 42 59 / .48);
+
+  /* type */
+  --font-display: "Ysabeau Office", "Ysabeau Office Fallback", system-ui, sans-serif;
+  --font-body: "Source Serif 4", "Source Serif Fallback", Georgia, serif;
+  --fs-xs: .875rem;
+  --fs-sm: 1rem;
+  --fs-body: 1.125rem;
+  --fs-lg: 1.5rem;
+  --fs-xl: clamp(1.75rem, 1.4rem + 1.2vw, 2.25rem);
+  --fs-2xl: clamp(2rem, 1.4rem + 2.4vw, 3.5rem);
+  --fs-display: clamp(2.25rem, 1.1rem + 4.9vw, 5.75rem);
+  --fs-sentence: clamp(2rem, 1rem + 3.5vw, 4.25rem);
+  --lh-tight: 1.06;
+  --lh-head: 1.15;
+  --lh-text: 1.6;
+
+  /* space: 8 · 16 · 24 · 32 · 48 · 72 · 112 · 160 */
+  --s-1: .5rem;
+  --s-2: 1rem;
+  --s-3: 1.5rem;
+  --s-4: 2rem;
+  --s-5: 3rem;
+  --s-6: 4.5rem;
+  --s-7: 7rem;
+  --s-8: 10rem;
+  --section-y: clamp(4.5rem, 2.6rem + 6.5vw, 8.75rem);
+
+  /* layout */
+  --space: clamp(1.25rem, 5.6vw - .15rem, 5rem);
+  --container: 1280px;
+  --gap: 1.5rem;
+  --header-h: 56px;
+  --radius: 4px;
+  --btn-h: 48px;
+
+  /* motion */
+  --ease-out: cubic-bezier(.2, .7, .2, 1);
+  --dur: 400ms;
+  --dur-fast: 200ms;
+}
+@media (min-width: 64em) {
+  :root { --header-h: 72px; --btn-h: 52px; }
+}

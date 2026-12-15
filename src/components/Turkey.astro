@@ -1,0 +1,37 @@
+---
+import Section from "./Section.astro";
+import FutureLink from "./FutureLink.astro";
+import Icon from "./Icon.astro";
+import { turkeyCenters, contacts, futureNote } from "../data/site";
+---
+<Section id="turkey" class="turkey">
+  <div class="container turkey__inner">
+    <div class="turkey__head">
+      <h2 class="turkey__title">Чекап у Стамбулі</h2>
+      <p class="turkey__text">Туреччина, три медичні центри. Організація поїздки — трансфер аеропорт–готель і перекладач.</p>
+    </div>
+    <div class="turkey__body">
+      <table class="prices">
+        <caption class="visually-hidden">Ціни чекапу в медичних центрах Стамбула</caption>
+        <thead>
+          <tr><th scope="col">Медичний центр</th><th scope="col" class="prices__num">Ціна чекапу</th></tr>
+        </thead>
+        <tbody>
+          {turkeyCenters.map((c) => (
+            <tr>
+              <th scope="row"><span class="prices__name">{c.name}</span><span class="prices__uk">{c.uk}</span></th>
+              <td class="prices__num"><span class="prices__from">від</span> <span class="prices__value">{c.price}</span> <span class="prices__cur">USD</span></td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <p class="turkey__note">Що входить у програму для вашого віку — запитайте в повідомленні.</p>
+      <div class="turkey__actions">
+        <a class="btn btn--primary" href={contacts.telegram.href} target="_blank" rel="noopener">
+          <Icon name="telegram" /> <span>Запитати про Стамбул</span>
+        </a>
+        <FutureLink note={futureNote} class="future future--light">Детальніше про чекап у Туреччині</FutureLink>
+      </div>
+    </div>
+  </div>
+</Section>
